@@ -1,0 +1,61 @@
+schema_version: 1
+
+context:
+  name: namae
+  version: "1.2.0"
+  ruby_min: "3.3"
+
+package:
+  name: rb-namae
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 3541ce4b086fd4981d2376630c03e284402bfe1cdbab4e50e2222a72aeb9d59d
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/namae.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r namae -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r namae -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/namae
+  license: BSD-2-Clause
+  license_file: ${{ name }}-${{ version }}/BSDL
+  summary: Namae (名前) is a parser for human names.
+  description: 'It recognizes personal names of various cultural backgrounds and tries to split
+
+    them into their component parts (e.g., given and family names, honorifics etc.).
+
+    '
+  documentation: https://www.rubydoc.info/gems/namae
+  repository: https://github.com/berkmancenter/namae
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - conda-forge/ruby
